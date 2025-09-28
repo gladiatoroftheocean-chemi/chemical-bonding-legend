@@ -1,0 +1,631 @@
+/* 基本設定 */
+:root {
+    --bg-primary: #1e3a8a;
+    --bg-secondary: #1e40af;
+    --ui-primary: #3b82f6;
+    --accent-gold: #fbbf24;
+    --accent-yellow: #facc15;
+    --text-primary: #ffffff;
+    --text-secondary: #e5e7eb;
+    --border-color: #374151;
+    --success-color: #22c55e;
+    --error-color: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 画面管理 */
+.screen {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 共通UIコンポーネント */
+.rpg-button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--ui-primary) 0%, var(--bg-secondary) 100%);
+    border: 2px solid var(--accent-gold);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.rpg-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.rpg-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message-window {
+    background: var(--ui-primary);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* タイトル画面 */
+#titleScreen {
+    background: linear-gradient(135deg, #0f172a 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 40px 70px, var(--accent-yellow), transparent),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.title-content {
+    z-index: 10;
+    position: relative;
+}
+
+.main-title {
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: bold;
+    color: var(--accent-gold);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+    margin-bottom: 15px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% { text-shadow: 3px 3px 6px rgba(0,0,0,0.7), 0 0 20px rgba(251, 191, 36, 0.3); }
+    100% { text-shadow: 3px 3px 6px rgba(0,0,0,0.7), 0 0 30px rgba(251, 191, 36, 0.6); }
+}
+
+.sub-title {
+    font-size: clamp(18px, 4vw, 24px);
+    color: var(--text-primary);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.hero-container {
+    font-size: clamp(80px, 15vw, 120px);
+    margin: 40px auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.corner-gems {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.gem {
+    position: absolute;
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.gem-1 { top: 30px; left: 30px; animation-delay: 0s; }
+.gem-2 { top: 30px; right: 30px; animation-delay: 0.5s; }
+.gem-3 { bottom: 30px; left: 30px; animation-delay: 1s; }
+.gem-4 { bottom: 30px; right: 30px; animation-delay: 1.5s; }
+
+/* ワールドマップ */
+#worldMap {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+}
+
+.status-bar {
+    background: rgba(30, 58, 138, 0.9);
+    border-bottom: 3px solid var(--accent-gold);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.world-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.world-content h2 {
+    color: var(--accent-gold);
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.world-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.area-card {
+    background: rgba(59, 130, 246, 0.8);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.area-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.area-card.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.area-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--success-color);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.area-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.area-title {
+    font-size: 14px;
+    color: var(--accent-yellow);
+    margin-bottom: 5px;
+}
+
+.area-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.area-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* クエスト画面 */
+#questScreen {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, #3730a3 100%);
+    overflow-y: auto;
+}
+
+.quest-header {
+    background: rgba(30, 58, 138, 0.9);
+    border-bottom: 3px solid var(--accent-gold);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.quest-header h2 {
+    color: var(--accent-gold);
+    font-size: 24px;
+}
+
+.back-button {
+    background: transparent;
+    border: 2px solid var(--accent-gold);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: rgba(59, 130, 246, 0.7);
+    transform: translateY(-2px);
+}
+
+.quest-content {
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.quest-section {
+    margin-bottom: 30px;
+}
+
+.character-section {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.character {
+    font-size: 100px;
+    text-align: center;
+    min-width: 120px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.message-header {
+    color: var(--accent-gold);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.message-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    background: var(--border-color);
+    border-radius: 20px;
+    height: 30px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-yellow) 100%);
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: 20px;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.question-container {
+    background: var(--ui-primary);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.question-title {
+    color: var(--accent-gold);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.answer-options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.answer-option {
+    background: rgba(30, 58, 138, 0.7);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.answer-option:hover {
+    background: rgba(30, 58, 138, 1);
+    border-color: var(--accent-gold);
+}
+
+.answer-option.selected {
+    background: var(--accent-gold);
+    color: #000;
+    border-color: var(--accent-yellow);
+}
+
+.answer-option.correct {
+    background: var(--success-color);
+    border-color: #16a34a;
+    color: var(--text-primary);
+}
+
+.answer-option.incorrect {
+    background: var(--error-color);
+    border-color: #dc2626;
+    color: var(--text-primary);
+}
+
+.question-actions {
+    text-align: center;
+}
+
+.feedback-section {
+    background: var(--ui-primary);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.feedback-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.feedback-explanation {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.reward-animation {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.treasure-chest {
+    font-size: 80px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.sparkles {
+    font-size: 24px;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.reward-content {
+    text-align: center;
+    background: rgba(59, 130, 246, 0.3);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.reward-content h3 {
+    color: var(--accent-gold);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* 最終結果画面 */
+#resultScreen {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+.result-content {
+    z-index: 10;
+    position: relative;
+    background: rgba(59, 130, 246, 0.8);
+    border: 3px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 600px;
+}
+
+.result-content h1 {
+    color: var(--accent-gold);
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.final-stats {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(30, 58, 138, 0.5);
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-weight: bold;
+}
+
+.stat-value {
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+.badge-collection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.badge {
+    background: rgba(30, 58, 138, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.badge.earned {
+    border-color: var(--accent-gold);
+    background: rgba(251, 191, 36, 0.2);
+}
+
+.result-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .character-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .character {
+        font-size: 80px;
+        min-width: auto;
+    }
+    
+    .quest-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .world-areas {
+        grid-template-columns: 1fr;
+    }
+    
+    .area-icon {
+        font-size: 50px;
+    }
+    
+    .result-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .quest-content {
+        padding: 15px;
+    }
+    
+    .message-window {
+        padding: 15px;
+    }
+    
+    .question-container {
+        padding: 15px;
+    }
+    
+    .result-content {
+        padding: 20px;
+        margin: 20px;
+    }
+}

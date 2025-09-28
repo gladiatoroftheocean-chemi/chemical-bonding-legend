@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学結合の伝説〜四つの結合を極めし者〜</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <!-- タイトル画面 -->
+    <section id="titleScreen" class="screen active">
+        <div class="stars"></div>
+        <div class="title-content">
+            <h1 class="main-title">⚔️ 化学結合の伝説 ⚔️</h1>
+            <p class="sub-title">〜四つの結合を極めし者〜</p>
+            <div class="hero-container">🧙‍♂️</div>
+            <button class="rpg-button" onclick="showScreen('worldMap')">🚀 冒険を始める 🚀</button>
+        </div>
+        <div class="corner-gems">
+            <div class="gem gem-1">💎</div>
+            <div class="gem gem-2">🔴</div>
+            <div class="gem gem-3">💚</div>
+            <div class="gem gem-4">💛</div>
+        </div>
+    </section>
+
+    <!-- ワールドマップ -->
+    <section id="worldMap" class="screen">
+        <div class="status-bar">
+            <span>👤 勇者レベル：<span id="playerLevel">1</span></span>
+            <span>🏆 獲得秘宝：<span id="treasureCount">0</span>/4</span>
+        </div>
+        
+        <div class="world-content">
+            <h2>結合王国</h2>
+            <div class="world-areas">
+                <button class="area-card" onclick="enterArea('ionic')" data-area="ionic">
+                    <div class="area-icon">🏰</div>
+                    <div class="area-title">第1の試練</div>
+                    <div class="area-name">イオンの城塞</div>
+                    <div class="area-desc">イオン結合の秘密</div>
+                </button>
+                
+                <button class="area-card" onclick="enterArea('molecular')" data-area="molecular">
+                    <div class="area-icon">🌲</div>
+                    <div class="area-title">第2の試練</div>
+                    <div class="area-name">分子の森林</div>
+                    <div class="area-desc">共有結合と分子の形</div>
+                </button>
+                
+                <button class="area-card" onclick="enterArea('metallic')" data-area="metallic">
+                    <div class="area-icon">⛏️</div>
+                    <div class="area-title">第3の試練</div>
+                    <div class="area-name">金属の鉱山</div>
+                    <div class="area-desc">金属結合の力</div>
+                </button>
+                
+                <button class="area-card locked" onclick="enterArea('crystal')" data-area="crystal">
+                    <div class="area-icon">🏛️</div>
+                    <div class="area-title">最終試練</div>
+                    <div class="area-name">結晶の神殿</div>
+                    <div class="area-desc">共有結合結晶</div>
+                </button>
+            </div>
+        </div>
+        
+        <div class="message-window">
+            📍 行きたい場所をタップしてください
+        </div>
+    </section>
+
+    <!-- クエスト画面（汎用） -->
+    <section id="questScreen" class="screen">
+        <div class="quest-header">
+            <button class="back-button" onclick="showScreen('worldMap')">← マップに戻る</button>
+            <h2 id="questTitle">試練名</h2>
+        </div>
+        
+        <div class="quest-content">
+            <!-- 導入部分 -->
+            <div id="questIntro" class="quest-section">
+                <div class="character-section">
+                    <div class="character" id="questCharacter">👑</div>
+                    <div class="message-window">
+                        <div class="message-header" id="characterName">キャラクター名</div>
+                        <div class="message-text" id="introMessage">導入メッセージ</div>
+                        <button class="rpg-button" onclick="startQuest()">試練を受ける</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 問題部分 -->
+            <div id="questQuiz" class="quest-section hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-text">問題 <span id="currentQ">1</span> / <span id="totalQ">5</span></div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-title" id="questionTitle">問題タイトル</div>
+                    <div class="question-text" id="questionText">問題文</div>
+                    <div id="questionOptions" class="answer-options"></div>
+                    <div class="question-actions">
+                        <button class="rpg-button" id="submitBtn" onclick="submitAnswer()" disabled>回答する</button>
+                    </div>
+                </div>
+                
+                <div id="feedback" class="feedback-section hidden">
+                    <div id="feedbackContent"></div>
+                    <button class="rpg-button" onclick="nextQuestion()">次の問題へ</button>
+                </div>
+            </div>
+
+            <!-- 報酬部分 -->
+            <div id="questReward" class="quest-section hidden">
+                <div class="reward-animation">
+                    <div class="treasure-chest">📦</div>
+                    <div class="sparkles">✨✨✨</div>
+                </div>
+                <div class="reward-content">
+                    <h3>🏆 試練クリア！ 🏆</h3>
+                    <div id="rewardItems"></div>
+                    <button class="rpg-button" onclick="completeQuest()">ワールドマップに戻る</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 最終結果画面 -->
+    <section id="resultScreen" class="screen">
+        <div class="result-content">
+            <div class="result-glow"></div>
+            <h1>🏆 化学結合マスター 🏆</h1>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span class="stat-label">最終レベル:</span>
+                    <span class="stat-value" id="finalLevel">5</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">獲得秘宝:</span>
+                    <span class="stat-value">4/4</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">総合正解率:</span>
+                    <span class="stat-value" id="totalAccuracy">85%</span>
+                </div>
+            </div>
+            
+            <div class="badge-collection">
+                <div class="badge" data-area="ionic">⚡<br>イオン使い</div>
+                <div class="badge" data-area="molecular">🤝<br>分子術師</div>
+                <div class="badge" data-area="metallic">💎<br>金属王</div>
+                <div class="badge" data-area="crystal">🏛️<br>結晶マスター</div>
+            </div>
+            
+            <div class="result-actions">
+                <button class="rpg-button" onclick="showScreen('worldMap')">もう一度挑戦</button>
+                <button class="rpg-button" onclick="showScreen('titleScreen')">タイトルに戻る</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+        // PWA登録
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
